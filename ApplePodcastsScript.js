@@ -43,7 +43,7 @@ const REGEX_CHANNEL_SHOW = /<script id=schema:show type="application\/ld\+json">
 const REGEX_CHANNEL_SERVER_DATA = /<script\s+(?:[^>]*?\s+)?(?:id=["']serialized-server-data["']\s+type=["']application\/(?:ld\+)?json["']|type=["']application\/(?:ld\+)?json["']\s+id=["']serialized-server-data["'])\s*>(.*?)<\/script>/s;
 const REGEX_EPISODE_ID = /[?&]i=([^&]+)/;
 const REGEX_IMAGE = /<meta property="og:image" content="(.*?)">/s
-const REGEX_MAIN_SCRIPT_FILENAME = /index[~-]\w+\.js/;
+const REGEX_MAIN_SCRIPT_FILENAME = /index[~-][\w-]+\.js/;
 // Match a JWT regardless of header field ordering. Apple's MusicKit token header was
 // {"alg":...} (encodes to eyJhbGci...) but is now {"typ":"JWT","alg":...} (eyJ0eXAi...),
 // so anchor on the generic "eyJ" prefix and rely on the 3-part structure plus the long
@@ -1433,7 +1433,7 @@ function removeQueryParams(query) {
  * @returns {string}
  */
 function extractScriptFileName(htmlContent) {
-    // Define the regex pattern to match 'index-*.js'
+    // Match the main bundle name, e.g. index~B-GSwsnl9E.js (hashes may contain "-")
     const match = htmlContent.match(REGEX_MAIN_SCRIPT_FILENAME);
     
     // Return the matched file name if found, otherwise return null
